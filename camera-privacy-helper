@@ -1,0 +1,208 @@
+#!/bin/bash
+# camera-privacy-helper
+# Coupe ou rétablit toutes les caméras au niveau matériel (sysfs).
+# Usage : camera-privacy-helper {on|off|status}
+#   off    : désautorise les caméras USB (authorized=0) et débranche les
+#            pilotes des caméras non-USB (unbind)
+#   on     : rétablit ce qui a été coupé (authorized=1 / bind)
+#   status : affiche état et compteurs (lisible sans root)
+
+set -u
+
+STATE_DIR=/run/camera-privacy
+STATE_FILE="$STATE_DIR/state"
+VIDEO_GLOB=/sys/class/video4linux/video*
+
+err() {
+    printf 'error: %s\n' "$*" >&2
+}
+
+require_root() {
+    if [ "$(id -u)" -ne 0 ]; then
+        err "must be run as root"
+        exit 1
+    fi
+}
+
+# Remonte les parents d'un dossier de device V4L2 jusqu'au device USB
+# (dossier contenant idVendor et authorized).
+usb_parent_of() {
+    local d="$1"
+    while [ -n "$d" ] && [ "$d" != "/" ]; do
+        if [ -f "$d/idVendor" ] && [ -f "$d/authorized" ]; then
+            printf '%s\n' "$d"
+            return 0
+        fi
+        d=$(dirname "$d")
+    done
+    return 1
+}
+
+list_usb_cameras() {
+    local v real usb
+    for v in $VIDEO_GLOB; do
+        [ -e "$v" ] || continue
+        real=$(readlink -f "$v/device" 2>/dev/null) || continue
+        if usb=$(usb_parent_of "$real"); then
+            printf '%s\n' "$usb"
+        fi
+    done | sort -u
+}
+
+list_nonusb_video_devices() {
+    local v real usb
+    for v in $VIDEO_GLOB; do
+        [ -e "$v" ] || continue
+        real=$(readlink -f "$v/device" 2>/dev/null) || continue
+        if ! usb=$(usb_parent_of "$real"); then
+            printf '%s\n' "$real"
+        fi
+    done | sort -u
+}
+
+count_active_cameras() {
+    local v real usb n=0
+    for v in $VIDEO_GLOB; do
+        [ -e "$v" ] || continue
+        real=$(readlink -f "$v/device" 2>/dev/null) || continue
+        if usb=$(usb_parent_of "$real"); then
+            # Caméra USB : active seulement si le device est autorisé.
+            if [ ! -f "$usb/authorized" ] || [ "$(cat "$usb/authorized" 2>/dev/null)" = "1" ]; then
+                n=$((n + 1))
+            fi
+        else
+            # Caméra non-USB : active si un pilote est lié.
+            if [ -e "$real/driver" ]; then
+                n=$((n + 1))
+            fi
+        fi
+    done
+    printf '%s\n' "$n"
+}
+
+count_blocked() {
+    if [ -f "$STATE_FILE" ]; then
+        grep -cE '^(usb|unbind) ' "$STATE_FILE" 2>/dev/null || true
+    else
+        printf '0\n'
+    fi
+}
+
+cmd_status() {
+    local active blocked usb other state
+    active=$(count_active_cameras)
+    blocked=$(count_blocked)
+    usb=$(list_usb_cameras | grep -c . || true)
+    other=$(list_nonusb_video_devices | grep -c . || true)
+    if [ "$blocked" -gt 0 ] && [ "$active" -eq 0 ]; then
+        state=off
+    elif [ "$blocked" -gt 0 ] && [ "$active" -gt 0 ]; then
+        state=partial
+    elif [ "$active" -gt 0 ]; then
+        state=on
+    else
+        state=none
+    fi
+    printf 'state=%s\nactive=%s\nblocked=%s\nusb=%s\nother=%s\n' \
+        "$state" "$active" "$blocked" "$usb" "$other"
+}
+
+cmd_off() {
+    require_root
+    mkdir -p "$STATE_DIR" || exit 1
+    chmod 0755 "$STATE_DIR"
+    local tmp
+    tmp=$(mktemp "$STATE_DIR/state.XXXXXX") || exit 1
+    chmod 0644 "$tmp"
+    if [ -f "$STATE_FILE" ]; then
+        grep -E '^(usb|unbind) ' "$STATE_FILE" >> "$tmp" 2>/dev/null || true
+    fi
+
+    local usb vendor product
+    while IFS= read -r usb; do
+        [ -n "$usb" ] || continue
+        vendor=$(cat "$usb/idVendor" 2>/dev/null || true)
+        product=$(cat "$usb/idProduct" 2>/dev/null || true)
+        if [ "$(cat "$usb/authorized" 2>/dev/null)" = "1" ]; then
+            if ! printf '0' > "$usb/authorized" 2>/dev/null; then
+                err "cannot deauthorize $usb"
+                continue
+            fi
+        fi
+        printf 'usb %s %s %s\n' "$usb" "$vendor" "$product" >> "$tmp"
+    done < <(list_usb_cameras)
+
+    local dev drv name
+    while IFS= read -r dev; do
+        [ -n "$dev" ] || continue
+        drv=$(readlink -f "$dev/driver" 2>/dev/null) || continue
+        [ -n "$drv" ] && [ -w "$drv/unbind" ] || continue
+        name=$(basename "$dev")
+        if printf '%s' "$name" > "$drv/unbind" 2>/dev/null; then
+            printf 'unbind %s %s\n' "$drv" "$name" >> "$tmp"
+        else
+            err "cannot unbind $name from $drv"
+        fi
+    done < <(list_nonusb_video_devices)
+
+    sort -u "$tmp" -o "$tmp"
+    mv -f "$tmp" "$STATE_FILE"
+
+    local i
+    for i in $(seq 1 30); do
+        [ "$(count_active_cameras)" -eq 0 ] && break
+        sleep 0.1
+    done
+
+    cmd_status
+}
+
+cmd_on() {
+    require_root
+    if [ -f "$STATE_FILE" ]; then
+        local kind a b c dev
+        while read -r kind a b c; do
+            case "$kind" in
+                usb)
+                    if [ -f "$a/authorized" ]; then
+                        printf '1' > "$a/authorized" 2>/dev/null || err "cannot authorize $a"
+                    else
+                        for dev in /sys/bus/usb/devices/*; do
+                            [ -f "$dev/authorized" ] || continue
+                            [ -f "$dev/idVendor" ] || continue
+                            if [ "$(cat "$dev/authorized" 2>/dev/null)" = "0" ] && \
+                               [ "$(cat "$dev/idVendor" 2>/dev/null)" = "$b" ] && \
+                               [ "$(cat "$dev/idProduct" 2>/dev/null)" = "$c" ]; then
+                                printf '1' > "$dev/authorized" 2>/dev/null || true
+                            fi
+                        done
+                    fi
+                    ;;
+                unbind)
+                    if [ -w "$a/bind" ]; then
+                        printf '%s' "$b" > "$a/bind" 2>/dev/null || err "cannot bind $b from $a"
+                    fi
+                    ;;
+            esac
+        done < "$STATE_FILE"
+    fi
+
+    local i
+    for i in $(seq 1 50); do
+        [ "$(count_active_cameras)" -gt 0 ] && break
+        sleep 0.1
+    done
+
+    rm -f "$STATE_FILE"
+    cmd_status
+}
+
+case "${1:-}" in
+    off)    cmd_off ;;
+    on)     cmd_on ;;
+    status) cmd_status ;;
+    *)
+        printf 'Usage: %s {on|off|status}\n' "$0" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,14 @@
+// Règle polkit pour Camera Privacy : autorise sans mot de passe les
+// utilisateurs locaux actifs membres de wheel/sudo/admin à basculer la
+// caméra via l'action dédiée du helper.
+polkit.addRule(function(action, subject) {
+    if (action.id !== "org.gnome.shell.extensions.camera-privacy.set")
+        return;
+
+    if (subject.local && subject.active &&
+        (subject.isInGroup("wheel") ||
+         subject.isInGroup("sudo") ||
+         subject.isInGroup("admin"))) {
+        return polkit.Result.YES;
+    }
+});

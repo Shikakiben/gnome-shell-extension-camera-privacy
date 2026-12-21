@@ -1,0 +1,11 @@
+{
+  "uuid": "camera-privacy@shikakiben.github.io",
+  "name": "Camera Privacy",
+  "description": "Disable or enable the camera completely from the top bar: hardware-level cut via a small root helper (USB deauthorization / driver unbind), plus the GNOME camera privacy setting. Top bar icon, keyboard shortcut, OSD and feedback sounds.",
+  "shell-version": [
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.camera-privacy",
+  "gettext-domain": "camera-privacy",
+  "url": "https://github.com/Shikakiben/gnome-shell-extension-camera-privacy"
+}

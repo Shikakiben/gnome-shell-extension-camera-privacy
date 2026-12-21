@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.camera-privacy" path="/org/gnome/shell/extensions/camera-privacy/">
+    <key name="keybinding-toggle-camera" type="as">
+      <default>["&lt;Super&gt;&lt;Shift&gt;backslash"]</default>
+      <summary>Disable or enable the camera</summary>
+      <description>Shortcut to cut or restore the camera.</description>
+    </key>
+    <key name="show-osd" type="b">
+      <default>true</default>
+      <summary>Whether to show OSD notification</summary>
+      <description>Show an on-screen notification when the camera is cut or restored.</description>
+    </key>
+    <key name="play-feedback-sounds" type="b">
+      <default>true</default>
+      <summary>Play sound when cutting and restoring the camera</summary>
+      <description>Play sounds when the camera is disabled and enabled.</description>
+    </key>
+    <key name="icon-visibility" type="s">
+      <choices>
+        <choice value="always"/>
+        <choice value="never"/>
+      </choices>
+      <default>'always'</default>
+      <summary>When to show the icon</summary>
+      <description>Whether to always show the camera icon in the top bar, or never.</description>
+    </key>
+    <key name="camera-disabled" type="b">
+      <default>false</default>
+      <summary>Camera disabled (persisted state)</summary>
+      <description>Internal persisted state: true when the cameras were cut by the extension.</description>
+    </key>
+    <key name="use-portal-lockdown" type="b">
+      <default>true</default>
+      <summary>Also toggle the GNOME camera privacy setting</summary>
+      <description>Also set org.gnome.desktop.privacy disable-camera so sandboxed apps using the camera portal are refused.</description>
+    </key>
+  </schema>
+</schemalist>
