@@ -9,6 +9,10 @@ GNOME Shell 51 (Wayland) extension to **completely cut the camera** from the
 top bar, with an icon, keyboard shortcut, OSD and feedback sounds — like
 "Nothing to say" does for the microphone.
 
+![Camera Privacy preferences](screenshot.png)
+
+*Preferences window (English UI; French on a French system).*
+
 ### How it works
 
 - **USB cameras**: a small root helper writes `0` (cut) / `1` (restore) to
@@ -99,8 +103,8 @@ and the polkit rule.
 
 ### Security note
 
-- Without the helper installed, the extension shows "Helper caméra non
-  installé" and cannot cut the camera.
+- Without the helper installed, the extension shows "Camera helper not
+  installed" and cannot cut the camera.
 - `disable-camera` alone does not block unsandboxed applications; the helper
   really cuts the hardware.
 - The passwordless polkit rule applies to any process running as a user of
@@ -136,6 +140,11 @@ GPL-3.0 — see [LICENSE](LICENSE).
 Extension GNOME Shell 51 (Wayland) pour **couper complètement la caméra**
 depuis la barre du haut, avec icône, raccourci clavier, OSD et sons de
 retour — comme « Nothing to say » pour le microphone.
+
+![Préférences de Camera Privacy](screenshot.png)
+
+*Fenêtre de préférences (interface en anglais ; en français sur un système
+français).*
 
 ### Fonctionnement
 

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: camera-privacy\n"
 "Report-Msgid-Bugs-To: https://github.com/Shikakiben/gnome-shell-extension-"
 "camera-privacy/issues\n"
-"POT-Creation-Date: 2026-12-21 20:46+0100\n"
+"POT-Creation-Date: 2026-12-26 11:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,35 +18,43 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension.js:233
+#: extension.js:229
+msgid "Camera reactivated!"
+msgstr ""
+
+#: extension.js:249
+msgid "Camera in use!"
+msgstr ""
+
+#: extension.js:267
 msgid "Camera helper not installed"
 msgstr ""
 
-#: extension.js:237
+#: extension.js:271
 msgid "Unknown camera state"
 msgstr ""
 
-#: extension.js:241
+#: extension.js:275
 msgid "No camera detected"
 msgstr ""
 
-#: extension.js:258
+#: extension.js:292
 msgid "Partial camera cut"
 msgstr ""
 
-#: extension.js:266
+#: extension.js:300
 msgid "Incomplete camera restore"
 msgstr ""
 
-#: extension.js:271
+#: extension.js:305
 msgid "Camera toggle failed"
 msgstr ""
 
-#: extension.js:285
+#: extension.js:319
 msgid "Camera disabled"
 msgstr ""
 
-#: extension.js:285
+#: extension.js:319
 msgid "Camera enabled"
 msgstr ""
 

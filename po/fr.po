@@ -48,6 +48,14 @@ msgstr "Caméra coupée"
 msgid "Camera enabled"
 msgstr "Caméra autorisée"
 
+#: extension.js
+msgid "Camera reactivated!"
+msgstr "Caméra réactivée !"
+
+#: extension.js
+msgid "Camera in use!"
+msgstr "Caméra en cours d'utilisation !"
+
 #: prefs.js
 msgid "Keyboard shortcut"
 msgstr "Raccourci clavier"

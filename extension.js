@@ -89,6 +89,14 @@ export default class CameraPrivacyExtension extends Extension {
     this._busy = false;
     this._state = "unknown";
     this._pollId = null;
+    this._lastAlertTime = 0;
+
+    this._cameraMonitor = new Shell.CameraMonitor();
+    this._cameraMonitor.connectObject(
+      "notify::cameras-in-use",
+      () => this._onCamerasInUseChanged(),
+      this,
+    );
 
     this._panelButton = new CameraPanelButton(this);
     Main.panel.addToStatusArea(
@@ -111,6 +119,7 @@ export default class CameraPrivacyExtension extends Extension {
     );
     this._addKeybinding();
     this._syncOnStartup();
+    this._onCamerasInUseChanged();
 
     this._pollId = GLib.timeout_add(
       GLib.PRIORITY_DEFAULT,
@@ -129,6 +138,8 @@ export default class CameraPrivacyExtension extends Extension {
     }
     this._removeKeybinding();
     this._settings.disconnectObject(this);
+    this._cameraMonitor?.disconnectObject(this);
+    this._cameraMonitor = null;
     this._panelButton?.destroy();
     this._panelButton = null;
     this._audioPlayer = null;
@@ -203,14 +214,19 @@ export default class CameraPrivacyExtension extends Extension {
 
   _poll() {
     if (this._busy) return;
-    // Only poll while the camera is supposed to be cut (to re-apply after a
-    // USB replug); otherwise the state only changes through toggleCamera().
-    if (!this._settings.get_boolean("camera-disabled")) return;
     const status = this._getStatus();
+    // Always keep the icon in sync with the hardware state, including when the
+    // camera was changed outside the extension.
     this._refresh(status);
 
-    // Camera was disabled by us, but hardware came back (USB replug): cut again.
+    // Only re-cut while the camera is supposed to stay disabled (USB replug,
+    // external reactivation, ...); otherwise the state is user-controlled.
+    if (!this._settings.get_boolean("camera-disabled")) return;
+
+    // Camera was disabled by us, but hardware is back on (USB replug or someone
+    // ran the helper directly): warn and cut again.
     if (status.state === "on") {
+      this._alertText(_("Camera reactivated!"), "on");
       this._busy = true;
       this._runHelper("off")
         .then(() => {
@@ -223,6 +239,24 @@ export default class CameraPrivacyExtension extends Extension {
           this._busy = false;
         });
     }
+  }
+
+  _onCamerasInUseChanged() {
+    if (!this._cameraMonitor?.cameras_in_use) return;
+    // Only alert when the camera is supposed to be cut; during an intentional
+    // use the user knows the camera is enabled.
+    if (!this._settings.get_boolean("camera-disabled")) return;
+    this._alertText(_("Camera in use!"), "on");
+  }
+
+  _alertText(text, state = "on") {
+    // Avoid double alerts (e.g. poll + CameraMonitor in the same second).
+    const now = GLib.get_monotonic_time();
+    if (now - this._lastAlertTime < 3 * 1000 * 1000) return;
+    this._lastAlertTime = now;
+    if (this._settings.get_boolean("play-feedback-sounds"))
+      this._audioPlayer.playOn();
+    if (this._settings.get_boolean("show-osd")) showOsd(text, state);
   }
 
   async toggleCamera() {

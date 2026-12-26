@@ -42,7 +42,7 @@ jobs:
           echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
 
           rm -rf /tmp/pkg && mkdir -p /tmp/pkg
-          cp extension.js prefs.js metadata.json README.md LICENSE /tmp/pkg/
+          cp extension.js prefs.js metadata.json README.md LICENSE screenshot.png /tmp/pkg/
           cp camera-privacy-helper install-helper.sh \
              org.gnome.shell.extensions.camera-privacy.policy \
              50-camera-privacy.rules /tmp/pkg/
