@@ -11,7 +11,7 @@ import Clutter from "gi://Clutter";
 
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as PanelMenu from "resource:///org/gnome/shell/ui/panelMenu.js";
-import { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
+import { Extension, gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
 
 const HELPER_PATH = "/usr/local/libexec/camera-privacy-helper";
 const KEYBINDING_KEY = "keybinding-toggle-camera";
@@ -230,15 +230,15 @@ export default class CameraPrivacyExtension extends Extension {
     const status = this._getStatus();
 
     if (status.state === "nohelper") {
-      this._showOsd("Helper caméra non installé", "on");
+      this._showOsd(_("Camera helper not installed"), "on");
       return;
     }
     if (status.state === "unknown") {
-      this._showOsd("État caméra inconnu", "on");
+      this._showOsd(_("Unknown camera state"), "on");
       return;
     }
     if (status.state === "none") {
-      this._showOsd("Aucune caméra détectée", "on");
+      this._showOsd(_("No camera detected"), "on");
       return;
     }
 
@@ -255,7 +255,7 @@ export default class CameraPrivacyExtension extends Extension {
           this._feedback(true);
         } else {
           this._settings.set_boolean("camera-disabled", false);
-          this._showOsd("Coupure caméra partielle", "on");
+          this._showOsd(_("Partial camera cut"), "on");
         }
       } else {
         if (s.state === "on") {
@@ -263,12 +263,12 @@ export default class CameraPrivacyExtension extends Extension {
           this._setPortalLockdown(false);
           this._feedback(false);
         } else {
-          this._showOsd("Réactivation caméra incomplète", "off");
+          this._showOsd(_("Incomplete camera restore"), "off");
         }
       }
     } catch (e) {
       logError(e);
-      this._showOsd("Échec de la bascule caméra", cut ? "on" : "off");
+      this._showOsd(_("Camera toggle failed"), cut ? "on" : "off");
     } finally {
       this._busy = false;
     }
@@ -282,7 +282,7 @@ export default class CameraPrivacyExtension extends Extension {
         this._audioPlayer.playOn();
     }
     if (this._settings.get_boolean("show-osd"))
-      showOsd(cut ? "Caméra coupée" : "Caméra autorisée", cut ? "off" : "on");
+      showOsd(cut ? _("Camera disabled") : _("Camera enabled"), cut ? "off" : "on");
   }
 
   _showOsd(text, state) {

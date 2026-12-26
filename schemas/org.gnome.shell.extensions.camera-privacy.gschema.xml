@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
+<schemalist gettext-domain="camera-privacy">
   <schema id="org.gnome.shell.extensions.camera-privacy" path="/org/gnome/shell/extensions/camera-privacy/">
     <key name="keybinding-toggle-camera" type="as">
       <default>["&lt;Super&gt;&lt;Shift&gt;backslash"]</default>

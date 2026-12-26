@@ -4,7 +4,10 @@
 import Gio from "gi://Gio";
 import Gtk from "gi://Gtk";
 import Adw from "gi://Adw";
-import { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
+import {
+  ExtensionPreferences,
+  gettext as _,
+} from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 
 export default class CameraPrivacyPreferences extends ExtensionPreferences {
   fillPreferencesWindow(window) {
@@ -16,20 +19,22 @@ export default class CameraPrivacyPreferences extends ExtensionPreferences {
     window.add(page);
 
     // Keyboard shortcut
-    const shortcuts = new Adw.PreferencesGroup({ title: "Raccourci clavier" });
+    const shortcuts = new Adw.PreferencesGroup({
+      title: _("Keyboard shortcut"),
+    });
     page.add(shortcuts);
 
     const accel =
       settings.get_strv("keybinding-toggle-camera")[0] ||
       "<Super><Shift>backslash";
     const keyRow = new Adw.EntryRow({
-      title: "Couper / autoriser la caméra",
+      title: _("Disable / enable the camera"),
       show_apply_button: true,
       text: accel,
     });
     const resetButton = new Gtk.Button({
       icon_name: "edit-clear-symbolic",
-      tooltip_text: "Réinitialiser",
+      tooltip_text: _("Reset"),
       valign: Gtk.Align.CENTER,
     });
     resetButton.connect("clicked", () => {
@@ -45,19 +50,19 @@ export default class CameraPrivacyPreferences extends ExtensionPreferences {
     shortcuts.add(keyRow);
 
     // Feedback
-    const feedback = new Adw.PreferencesGroup({ title: "Retour" });
+    const feedback = new Adw.PreferencesGroup({ title: _("Feedback") });
     page.add(feedback);
 
     const osdRow = new Adw.SwitchRow({
-      title: "Notification OSD",
-      subtitle: "Afficher une notification à l'écran lors de la bascule",
+      title: _("OSD notification"),
+      subtitle: _("Show an on-screen notification when toggling"),
     });
     settings.bind("show-osd", osdRow, "active", Gio.SettingsBindFlags.DEFAULT);
     feedback.add(osdRow);
 
     const soundRow = new Adw.SwitchRow({
-      title: "Sons de retour",
-      subtitle: "Jouer un son quand la caméra est coupée ou autorisée",
+      title: _("Feedback sounds"),
+      subtitle: _("Play a sound when the camera is disabled or enabled"),
     });
     settings.bind(
       "play-feedback-sounds",
@@ -68,12 +73,12 @@ export default class CameraPrivacyPreferences extends ExtensionPreferences {
     feedback.add(soundRow);
 
     // Icon
-    const appearance = new Adw.PreferencesGroup({ title: "Barre du haut" });
+    const appearance = new Adw.PreferencesGroup({ title: _("Top bar") });
     page.add(appearance);
 
     const visibleRow = new Adw.SwitchRow({
-      title: "Afficher l'icône",
-      subtitle: "Toujours afficher l'icône dans la barre du haut",
+      title: _("Show icon"),
+      subtitle: _("Always show the icon in the top bar"),
     });
     visibleRow.active = settings.get_string("icon-visibility") !== "never";
     visibleRow.connect("notify::active", () => {
@@ -89,13 +94,15 @@ export default class CameraPrivacyPreferences extends ExtensionPreferences {
     appearance.add(visibleRow);
 
     // Privacy portal mirror
-    const system = new Adw.PreferencesGroup({ title: "Système" });
+    const system = new Adw.PreferencesGroup({ title: _("System") });
     page.add(system);
 
     const portalRow = new Adw.SwitchRow({
-      title: "Bloquer aussi les applications sandboxées",
+      title: _("Also block sandboxed apps"),
       subtitle:
-        "Basculer le réglage de confidentialité GNOME (disable-camera) pour refuser le portail caméra",
+        _(
+          "Toggle the GNOME privacy setting (disable-camera) to deny the camera portal",
+        ),
     });
     settings.bind(
       "use-portal-lockdown",

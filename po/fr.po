@@ -1,0 +1,105 @@
+# French translations for Camera Privacy GNOME Shell extension.
+# Copyright (C) 2026 Shikakiben
+# This file is distributed under the same license as the Camera Privacy package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: camera-privacy\n"
+"Report-Msgid-Bugs-To: https://github.com/Shikakiben/gnome-shell-extension-camera-privacy/issues\n"
+"POT-Creation-Date: 2026-12-26 00:00+0100\n"
+"PO-Revision-Date: 2026-12-26 00:00+0100\n"
+"Last-Translator: Shikakiben\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: extension.js
+msgid "Camera helper not installed"
+msgstr "Helper caméra non installé"
+
+#: extension.js
+msgid "Unknown camera state"
+msgstr "État caméra inconnu"
+
+#: extension.js
+msgid "No camera detected"
+msgstr "Aucune caméra détectée"
+
+#: extension.js
+msgid "Partial camera cut"
+msgstr "Coupure caméra partielle"
+
+#: extension.js
+msgid "Incomplete camera restore"
+msgstr "Réactivation caméra incomplète"
+
+#: extension.js
+msgid "Camera toggle failed"
+msgstr "Échec de la bascule caméra"
+
+#: extension.js
+msgid "Camera disabled"
+msgstr "Caméra coupée"
+
+#: extension.js
+msgid "Camera enabled"
+msgstr "Caméra autorisée"
+
+#: prefs.js
+msgid "Keyboard shortcut"
+msgstr "Raccourci clavier"
+
+#: prefs.js
+msgid "Disable / enable the camera"
+msgstr "Couper / autoriser la caméra"
+
+#: prefs.js
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: prefs.js
+msgid "Feedback"
+msgstr "Retour"
+
+#: prefs.js
+msgid "OSD notification"
+msgstr "Notification OSD"
+
+#: prefs.js
+msgid "Show an on-screen notification when toggling"
+msgstr "Afficher une notification à l'écran lors de la bascule"
+
+#: prefs.js
+msgid "Feedback sounds"
+msgstr "Sons de retour"
+
+#: prefs.js
+msgid "Play a sound when the camera is disabled or enabled"
+msgstr "Jouer un son quand la caméra est coupée ou autorisée"
+
+#: prefs.js
+msgid "Top bar"
+msgstr "Barre du haut"
+
+#: prefs.js
+msgid "Show icon"
+msgstr "Afficher l'icône"
+
+#: prefs.js
+msgid "Always show the icon in the top bar"
+msgstr "Toujours afficher l'icône dans la barre du haut"
+
+#: prefs.js
+msgid "System"
+msgstr "Système"
+
+#: prefs.js
+msgid "Also block sandboxed apps"
+msgstr "Bloquer aussi les applications sandboxées"
+
+#: prefs.js
+msgid "Toggle the GNOME privacy setting (disable-camera) to deny the camera portal"
+msgstr "Basculer le réglage de confidentialité GNOME (disable-camera) pour refuser le portail caméra"

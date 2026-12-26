@@ -67,6 +67,7 @@ gnome-extensions pack --force \
   --extra-source=install-helper.sh \
   --extra-source=org.gnome.shell.extensions.camera-privacy.policy \
   --extra-source=50-camera-privacy.rules \
+  --podir=po --gettext-domain=camera-privacy \
   -o /tmp .
 gnome-extensions install --force /tmp/camera-privacy@shikakiben.github.io.shell-extension.zip
 # log out and back in, then:
@@ -105,6 +106,15 @@ and the polkit rule.
 - The passwordless polkit rule applies to any process running as a user of
   group `wheel`, `sudo` or `admin` in an active local session (leave the
   rule file out if you prefer a password prompt on each toggle).
+
+### Translations
+
+UI strings are in English in the source and translated with gettext. French
+is included (`po/fr.po`); on a French system the UI is shown in French.
+To add a language, copy `po/camera-privacy.pot` to `po/<lang>.po`, translate
+it, and rebuild the zip/release (the workflow compiles every `po/*.po` to
+`locale/<lang>/LC_MESSAGES/camera-privacy.mo`). Use `./update-po.sh` to
+regenerate the `.pot` after changing source strings.
 
 ### Credits
 
@@ -186,6 +196,7 @@ gnome-extensions pack --force \
   --extra-source=install-helper.sh \
   --extra-source=org.gnome.shell.extensions.camera-privacy.policy \
   --extra-source=50-camera-privacy.rules \
+  --podir=po --gettext-domain=camera-privacy \
   -o /tmp .
 gnome-extensions install --force /tmp/camera-privacy@shikakiben.github.io.shell-extension.zip
 # se reconnecter, puis :
@@ -225,6 +236,16 @@ règle polkit.
   utilisateur des groupes `wheel`, `sudo` ou `admin` en session locale active
   (retirer le fichier de règle si vous préférez un mot de passe à chaque
   bascule).
+
+### Traductions
+
+Les chaînes de l'interface sont en anglais dans les sources et traduites via
+gettext. Le français est fourni (`po/fr.po`) ; sur un système en français,
+l'interface s'affiche en français. Pour ajouter une langue, copiez
+`po/camera-privacy.pot` en `po/<langue>.po`, traduisez-le, puis reconstruisez
+le zip/la release (le workflow compile chaque `po/*.po` vers
+`locale/<langue>/LC_MESSAGES/camera-privacy.mo`). `./update-po.sh` régénère
+le `.pot` après modification des chaînes source.
 
 ### Crédits
 

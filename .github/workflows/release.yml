@@ -17,7 +17,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libglib2.0-bin zip
+          sudo apt-get install -y --no-install-recommends libglib2.0-bin gettext zip
 
       - name: Validate
         run: |
@@ -49,6 +49,13 @@ jobs:
           chmod 755 /tmp/pkg/camera-privacy-helper /tmp/pkg/install-helper.sh
           cp -r schemas sounds /tmp/pkg/
           rm -f /tmp/pkg/schemas/gschemas.compiled
+
+          # Compile translations (extension locale/ folder)
+          for po in po/*.po; do
+            lang=$(basename "$po" .po)
+            mkdir -p "/tmp/pkg/locale/$lang/LC_MESSAGES"
+            msgfmt -c -o "/tmp/pkg/locale/$lang/LC_MESSAGES/camera-privacy.mo" "$po"
+          done
 
           (cd /tmp/pkg && zip -r -q "$GITHUB_WORKSPACE/$ZIP" .)
           ls -l "$ZIP"

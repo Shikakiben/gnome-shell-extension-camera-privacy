@@ -1,0 +1,108 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the camera-privacy package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: camera-privacy\n"
+"Report-Msgid-Bugs-To: https://github.com/Shikakiben/gnome-shell-extension-"
+"camera-privacy/issues\n"
+"POT-Creation-Date: 2026-12-21 20:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js:233
+msgid "Camera helper not installed"
+msgstr ""
+
+#: extension.js:237
+msgid "Unknown camera state"
+msgstr ""
+
+#: extension.js:241
+msgid "No camera detected"
+msgstr ""
+
+#: extension.js:258
+msgid "Partial camera cut"
+msgstr ""
+
+#: extension.js:266
+msgid "Incomplete camera restore"
+msgstr ""
+
+#: extension.js:271
+msgid "Camera toggle failed"
+msgstr ""
+
+#: extension.js:285
+msgid "Camera disabled"
+msgstr ""
+
+#: extension.js:285
+msgid "Camera enabled"
+msgstr ""
+
+#: prefs.js:23
+msgid "Keyboard shortcut"
+msgstr ""
+
+#: prefs.js:31
+msgid "Disable / enable the camera"
+msgstr ""
+
+#: prefs.js:37
+msgid "Reset"
+msgstr ""
+
+#: prefs.js:53
+msgid "Feedback"
+msgstr ""
+
+#: prefs.js:57
+msgid "OSD notification"
+msgstr ""
+
+#: prefs.js:58
+msgid "Show an on-screen notification when toggling"
+msgstr ""
+
+#: prefs.js:64
+msgid "Feedback sounds"
+msgstr ""
+
+#: prefs.js:65
+msgid "Play a sound when the camera is disabled or enabled"
+msgstr ""
+
+#: prefs.js:76
+msgid "Top bar"
+msgstr ""
+
+#: prefs.js:80
+msgid "Show icon"
+msgstr ""
+
+#: prefs.js:81
+msgid "Always show the icon in the top bar"
+msgstr ""
+
+#: prefs.js:97
+msgid "System"
+msgstr ""
+
+#: prefs.js:101
+msgid "Also block sandboxed apps"
+msgstr ""
+
+#: prefs.js:104
+msgid ""
+"Toggle the GNOME privacy setting (disable-camera) to deny the camera portal"
+msgstr ""
