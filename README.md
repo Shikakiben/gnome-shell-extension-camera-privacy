@@ -2,16 +2,16 @@
 
 **English** | [Français](#francais)
 
+![Camera Privacy preferences](screenshot.png)
+
+*Preferences / Préférences*
+
 <a id="english"></a>
 ## English
 
 GNOME Shell 51 (Wayland) extension to **completely cut the camera** from the
 top bar, with an icon, keyboard shortcut, OSD and feedback sounds — like
 "Nothing to say" does for the microphone.
-
-![Camera Privacy preferences](screenshot.png)
-
-*Preferences window (English UI; French on a French system).*
 
 ### How it works
 
@@ -140,11 +140,6 @@ GPL-3.0 — see [LICENSE](LICENSE).
 Extension GNOME Shell 51 (Wayland) pour **couper complètement la caméra**
 depuis la barre du haut, avec icône, raccourci clavier, OSD et sons de
 retour — comme « Nothing to say » pour le microphone.
-
-![Préférences de Camera Privacy](screenshot.png)
-
-*Fenêtre de préférences (interface en anglais ; en français sur un système
-français).*
 
 ### Fonctionnement
 
